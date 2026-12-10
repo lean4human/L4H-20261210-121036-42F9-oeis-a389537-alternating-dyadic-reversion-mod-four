@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n\\in\\mathbb{Z}[[x]]$ be the ordinary generating series of OEIS A389537",
+      "id": "integral-ordinary-series",
+      "lean_fragment": "∀ A : PowerSeries ℤ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficients lie in $\\mathbb{Z}$ and $A(0)=0$, so the substitution of $A(x)-x$ is defined for formal power series. The coefficient $a(n)=[x^n]A(x)$ is taken with the ordinary power-series convention.",
+      "id": "constant-term-and-coefficient-convention",
+      "lean_fragment": "PowerSeries.constantCoeff A = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "determined by $a(1)=1$ and the formal identity",
+      "id": "linear-normalization",
+      "lean_fragment": "PowerSeries.coeff 1 A = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the formal identity $A(A(x)-x)=A(x)^2$.",
+      "id": "defining-composition-equation",
+      "lean_fragment": "A.subst (A - PowerSeries.X) = A ^ 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every natural number $n>2$, the conjecture asserts that\n\n$$\na(n)\\equiv\n\\begin{cases}\n2 & \\text{if } n=3\\cdot 2^k \\text{ for some } k\\in\\mathbb{Z}_{\\ge 0},\\\\\n0 & \\text{otherwise}\n\\end{cases}\n\\pmod{4}.\n$$",
+      "id": "index-and-piecewise-residue",
+      "lean_fragment": "    ∀ n : ℕ, 2 < n →\n      (PowerSeries.coeff n A % 4 = 2 ↔ ∃ k : ℕ, n = 3 * 2 ^ k) ∧\n      (PowerSeries.coeff n A % 4 = 0 ↔ ¬ ∃ k : ℕ, n = 3 * 2 ^ k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b62142d3f9eb155b28f644eaa5060580fc3be18e",
+  "reading": {
+    "en": {
+      "contribution": "The formal target gives the two equivalent residue tests for normalized integral formal series and all eligible natural indices.",
+      "credit": "Paul D. Hanna posed the conjecture in the OEIS entry dated November 3, 2025. The cited TrureTuring declarations supply a formal proof and identify the normalized series.",
+      "motivation": "The conjecture predicts the residue of every coefficient of the A389537 ordinary generating series after degree two and isolates the indices with odd part three.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n\\in\\mathbb{Z}[[x]]$ be the ordinary generating series of OEIS A389537, determined by $a(1)=1$ and the formal identity $A(A(x)-x)=A(x)^2$. For every natural number $n>2$, the conjecture asserts that\n\n$$\na(n)\\equiv\n\\begin{cases}\n2 & \\text{if } n=3\\cdot 2^k \\text{ for some } k\\in\\mathbb{Z}_{\\ge 0},\\\\\n0 & \\text{otherwise}\n\\end{cases}\n\\pmod{4}.\n$$",
+      "title": "Hanna’s modulo 4 conjecture for alternating dyadic reversion (OEIS A389537)"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 目标量化所有满足归一化和复合方程的整系数形式幂级数，对每个合格自然数下标给出两条余数充要条件。",
+      "credit": "Paul D. Hanna 在署期 2025 年 11 月 3 日的 OEIS 条目中提出猜想。固定版本的 TrureTuring 声明提供归一化级数的识别与形式证明。",
+      "motivation": "猜想给出 OEIS A389537 普通生成级数从三次项起的全部模 4 余数，并识别奇数部分为 3 的下标。",
+      "statement": "设 $A(x)=\\sum_{n\\ge 1}a(n)x^n\\in\\mathbb{Z}[[x]]$ 为 OEIS A389537 的普通生成级数，由 $a(1)=1$ 及形式恒等式 $A(A(x)-x)=A(x)^2$ 确定。猜想断言，对每个自然数 $n>2$，都有\n\n$$\na(n)\\equiv\n\\begin{cases}\n2 & \\text{若存在 } k\\in\\mathbb{Z}_{\\ge 0} \\text{ 使 } n=3\\cdot 2^k,\\\\\n0 & \\text{其余情形}\n\\end{cases}\n\\pmod{4}.\n$$",
+      "title": "Hanna 关于 OEIS A389537 交替二幂级数复合反演的模 4 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-121036-42F9-oeis-a389537-alternating-dyadic-reversion-mod-four",
+  "review_scope": {
+    "boundary_cases": "The residue law excludes 0, 1 and 2. It includes 3 via k = 0, and 4 is in the complementary branch. EXAMPLE fixes the linear coefficient separately.",
+    "correspondence": {
+      "conclusion": "For every natural index above two, the pair of remainder biconditionals is equivalent to the single source case split. Integer remainder modulo positive four also covers negative coefficients.",
+      "correspondence": "The same integral series is selected by existence and uniqueness of the normalization. For the two branches, residues 2 and 0 are distinct and the distinguished index predicate and its negation exhaust the domain.",
+      "definitions": "OEIS FORMULA uses the ordinary integral generating series starting in degree one. Lean uses PowerSeries ℤ, constantCoeff, coeff at natural degrees, and subst for composition.",
+      "hypotheses": "The series has zero constant coefficient and degree-one coefficient one. Substituting A − X into A gives the square of A in the formal power-series ring.",
+      "reviewer": "site-review-ftZTeZKJiPDthHqYc8a2dVIV03W3QpoYxIsrlWZuEDM",
+      "scope": "The target registers the sole residue conjecture in COMMENTS first line. COMMENTS second line concerns a separate empirical sign-run question for n > 7.",
+      "source_statement": "OEIS A389537, COMMENTS first line, specifies residue 2 modulo 4 at 3 times a nonnegative power of 2 and residue 0 otherwise for every natural n > 2."
+    },
+    "dependencies": "The frozen target imports Mathlib.RingTheory.PowerSeries.Substitution. The proof draft applies the fixed generating_unique and hanna_conjecture declarations and simplifies coefficients via PowerSeries.coeff_mk.",
+    "domains": "The coefficients are integers and the formal degrees are natural numbers. The auxiliary exponent is natural and the quantified series is integral.",
+    "nonvacuity": "TrureTuring generating_equation exhibits a series satisfying all three hypotheses. TrureTuring generating_unique identifies every other witness with it.",
+    "preparer": "site-publication-b62142d3f9eb155b28f644eaa5060580fc3be18e",
+    "reviewer": "site-review-ftZTeZKJiPDthHqYc8a2dVIV03W3QpoYxIsrlWZuEDM",
+    "source_sha256": "1bd9b4aa06c84eafe68a7953a5839457bd37a22df8c29e01e1017818450f3949",
+    "target_digest": "e1753f91da6a4a9445849b3aead7d43af836510c9c4f26996b76336afba68967"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A389537, COMMENTS, first line, “Conjecture: for n > 2, a(n) == 2 (mod 4) when n = 3*2^k for k >= 0 otherwise a(n) is divisible by 4.” The entry defines the series in NAME and FORMULA (1) and (5), with its normalization in EXAMPLE.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the congruence in OEIS A389537. TrureTuring proved both residue clauses for every n > 2 in D5.S1.Recurrence.Invariants.AlternatingDyadicReversionModFour.hanna_conjecture at 1161e97e2525bf5f234321685d4420c8c52f30a4. The companion declarations generating_equation and generating_unique identify its integral series with the normalized OEIS series.",
+    "revision": "b62142d3f9eb155b28f644eaa5060580fc3be18e",
+    "sha256": "1bd9b4aa06c84eafe68a7953a5839457bd37a22df8c29e01e1017818450f3949"
+  },
+  "source_digest": "1bd9b4aa06c84eafe68a7953a5839457bd37a22df8c29e01e1017818450f3949",
+  "sources": {
+    "README.md": {
+      "sha256": "1bd9b4aa06c84eafe68a7953a5839457bd37a22df8c29e01e1017818450f3949"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Substitution\n\n/-- The mod-four residue conjecture in OEIS A389537, COMMENTS, first line. -/\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ,\n    PowerSeries.constantCoeff A = 0 →\n    PowerSeries.coeff 1 A = 1 →\n    A.subst (A - PowerSeries.X) = A ^ 2 →\n    ∀ n : ℕ, 2 < n →\n      (PowerSeries.coeff n A % 4 = 2 ↔ ∃ k : ℕ, n = 3 * 2 ^ k) ∧\n      (PowerSeries.coeff n A % 4 = 0 ↔ ¬ ∃ k : ℕ, n = 3 * 2 ^ k)\n",
+    "state": "preparing",
+    "target_digest": "e1753f91da6a4a9445849b3aead7d43af836510c9c4f26996b76336afba68967"
+  },
+  "target_id": "proposition"
+}
