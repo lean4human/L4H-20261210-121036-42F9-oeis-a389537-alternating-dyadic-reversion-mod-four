@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree zero exists as an index of PowerSeries ℤ and is fixed to zero. The residue conclusion starts at degree three.",
+      "clause": "integral-ordinary-series",
+      "conclusion": "The residue law concerns the coefficients of the identified OEIS series. The universal formulation applies to the same coefficients by normalized uniqueness.",
+      "definitions": "PowerSeries ℤ is the ring of ordinary formal power series over the integers, with exponents indexed by natural numbers.",
+      "dependencies": "The series identification uses the normalization and composition equation. The fixed generating_unique declaration identifies every normalized witness with generatingSeries.",
+      "hypotheses": "FORMULA states the sum starts at degree one. The subsequent target premises require zero constant coefficient, first coefficient one and the formal identity.",
+      "nonvacuity": "The fixed generating_equation declaration exhibits generatingSeries as an integral witness meeting all the premises.",
+      "quantifiers": "The target ranges over any integral formal series that satisfies the normalization and equation. Uniqueness recovers the single ordinary generating series named in the source.",
+      "scope_and_credit": "OEIS A389537 FORMULA and EXAMPLE specify the ordinary series. The normalization bridge is supplied by the fixed TrureTuring declarations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The relation between constantCoeff and the degree-zero coefficient identifies the missing degree-zero summand in the OEIS formula. Coefficients may be negative.",
+      "clause": "constant-term-and-coefficient-convention",
+      "conclusion": "The zero constant term ensures valid formal substitution of A − X. The residue clauses concern the ordinary coefficients of A.",
+      "definitions": "PowerSeries.constantCoeff is evaluation at the constant term, and PowerSeries.coeff n gives the ordinary coefficient at degree n.",
+      "dependencies": "The substitution import supports zero-constant inner series. The coeff_mk identity identifies coeff n generatingSeries with the fixed upstream a n.",
+      "hypotheses": "The series is integral and the constant term of X is zero, so the hypothesis makes the constant term of A − X zero as well.",
+      "nonvacuity": "The linear term in the OEIS example is compatible with the zero constant term, and generating_equation supplies a normalized series satisfying both.",
+      "quantifiers": "The constant-term premise applies to every quantified A. For each natural n in the residue law, coeff n A extracts the coefficient of that same series.",
+      "scope_and_credit": "The coefficient convention comes from FORMULA and EXAMPLE of OEIS A389537. The pinned Lean file supplies the formal identification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree-one coefficient is fixed to one independently of the residue law. Degree two is also outside the latter law.",
+      "clause": "linear-normalization",
+      "conclusion": "This premise identifies the normalization used for the residue assertion. The asserted residue law itself starts after degree two.",
+      "definitions": "The expression PowerSeries.coeff 1 A denotes the linear coefficient in the ordinary integral formal series.",
+      "dependencies": "The first coefficient being one provides a unit for the fixed normalized uniqueness theorem, together with zero constant coefficient and the equation.",
+      "hypotheses": "The coefficient must be exactly the integer one, as in the first term of the EXAMPLE expansion. This is a premise for normalized uniqueness.",
+      "nonvacuity": "The pinned generating_equation theorem records that the degree-one coefficient of generatingSeries equals one.",
+      "quantifiers": "The first-coefficient premise holds for every series admitted by the target, at the fixed natural degree one.",
+      "scope_and_credit": "OEIS A389537 EXAMPLE and OFFSET support the normalization. TrureTuring proves existence and uniqueness of the normalized formal series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Since A and X have zero constant term, the composition has no constant-term obstruction. The formal equality is not restricted to any finite truncation.",
+      "clause": "defining-composition-equation",
+      "conclusion": "The displayed equality and the Lean equality have the same two sides and define the normalized series together with the constant and linear coefficients.",
+      "definitions": "A.subst (A − X) is outer A composed with inner A − X, and A ^ 2 is the ordinary square of A in the formal power series ring.",
+      "dependencies": "The frozen Mathlib substitution module interprets the formal composition. The fixed generating_unique theorem has this exact equality as its third hypothesis.",
+      "hypotheses": "The source and target use integral series with zero constant coefficient and first coefficient one. The zero constant coefficient gives admissible substitution of A − X.",
+      "nonvacuity": "The fixed generating_equation applies to generatingSeries and proves this exact equality alongside the two coefficient normalizations.",
+      "quantifiers": "The identity is required of the same universally quantified series A before any coefficient index in the residue conclusion is chosen.",
+      "scope_and_credit": "The equation occurs in OEIS NAME and FORMULA (1), with a related reversion identity in FORMULA (5). The normalized comparison is due to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest distinguished index is 3 with k equal to zero, while 4 is in the other branch. Indices 0, 1 and 2 are outside the asserted range.",
+      "clause": "index-and-piecewise-residue",
+      "conclusion": "At distinguished indices the residue is 2 and at all other admissible indices it is 0. Disjoint branches and distinct residues give both biconditionals in the target.",
+      "definitions": "The distinguished indices have the form 3 * 2 ^ k, and integer remainder upon division by the positive modulus 4 expresses the stated congruences.",
+      "dependencies": "After identifying A by generating_unique, coeff_mk relates the target coefficients to the pinned hanna_conjecture, which states both remainder equivalences.",
+      "hypotheses": "Both branches refer to coefficients of the same normalized series. The only index restriction is n strictly greater than two.",
+      "nonvacuity": "The fixed normalized series exists, special indices occur from 3, and eligible indices outside the family occur from 4. The law covers the full unbounded range.",
+      "quantifiers": "The conclusion quantifies over every n in ℕ with 2 < n. Its special branch ranges existentially over k in ℕ, which includes zero.",
+      "scope_and_credit": "This is Paul D. Hanna’s conjecture in COMMENTS first line. The fixed TrureTuring theorem proves it. COMMENTS second line concerns a separate sign-run question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8e1a64b010a37a109c476bd7b74ba6c509106e30c3f71de73c526d8ce0dfc2a0",
+  "repository": "lean4human/L4H-20261210-121036-42F9-oeis-a389537-alternating-dyadic-reversion-mod-four",
+  "reviewer_operation": "site-review-ftZTeZKJiPDthHqYc8a2dVIV03W3QpoYxIsrlWZuEDM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A389537 COMMENTS first line supplies the entire residue conjecture. NAME, OFFSET, FORMULA (1) and (5), and EXAMPLE identify the ordinary generating series and its normalization. The frozen README records the series, coefficients, defining equation, index bound and both exhaustive residue cases. Each is paired with exact Lean text. The distinct empirical sign-run statement in COMMENTS second line has its own coordinate and lies outside this target.",
+  "source_digest": "1bd9b4aa06c84eafe68a7953a5839457bd37a22df8c29e01e1017818450f3949",
+  "target_id": "proposition"
+}

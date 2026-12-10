@@ -24,6 +24,30 @@
           "value": "这条猜想确定了从三次项起每个系数模 $4$ 的余数。余数非零的下标恰好是奇数部分为 $3$ 的正整数。"
         }
       },
+      "review": {
+        "boundary_cases": "The residue law excludes 0, 1 and 2. It includes 3 via k = 0, and 4 is in the complementary branch. EXAMPLE fixes the linear coefficient separately.",
+        "correspondence": {
+          "conclusion": "For every natural index above two, the pair of remainder biconditionals is equivalent to the single source case split. Integer remainder modulo positive four also covers negative coefficients.",
+          "correspondence": "The same integral series is selected by existence and uniqueness of the normalization. For the two branches, residues 2 and 0 are distinct and the distinguished index predicate and its negation exhaust the domain.",
+          "definitions": "OEIS FORMULA uses the ordinary integral generating series starting in degree one. Lean uses PowerSeries ℤ, constantCoeff, coeff at natural degrees, and subst for composition.",
+          "hypotheses": "The series has zero constant coefficient and degree-one coefficient one. Substituting A − X into A gives the square of A in the formal power-series ring.",
+          "reviewer": "site-review-ftZTeZKJiPDthHqYc8a2dVIV03W3QpoYxIsrlWZuEDM",
+          "scope": "The target registers the sole residue conjecture in COMMENTS first line. COMMENTS second line concerns a separate empirical sign-run question for n > 7.",
+          "source_statement": "OEIS A389537, COMMENTS first line, specifies residue 2 modulo 4 at 3 times a nonnegative power of 2 and residue 0 otherwise for every natural n > 2."
+        },
+        "dependencies": "The frozen target imports Mathlib.RingTheory.PowerSeries.Substitution. The proof draft applies the fixed generating_unique and hanna_conjecture declarations and simplifies coefficients via PowerSeries.coeff_mk.",
+        "domains": "The coefficients are integers and the formal degrees are natural numbers. The auxiliary exponent is natural and the quantified series is integral.",
+        "evidence": {
+          "audit_sha256": "062b45ff3387f2cb085e7fe3a912fc31d91cbabcfd9d33d719962986c0767870",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8e1a64b010a37a109c476bd7b74ba6c509106e30c3f71de73c526d8ce0dfc2a0"
+        },
+        "nonvacuity": "TrureTuring generating_equation exhibits a series satisfying all three hypotheses. TrureTuring generating_unique identifies every other witness with it.",
+        "preparer": "site-publication-b62142d3f9eb155b28f644eaa5060580fc3be18e",
+        "reviewer": "site-review-ftZTeZKJiPDthHqYc8a2dVIV03W3QpoYxIsrlWZuEDM",
+        "source_sha256": "1bd9b4aa06c84eafe68a7953a5839457bd37a22df8c29e01e1017818450f3949",
+        "target_digest": "e1753f91da6a4a9445849b3aead7d43af836510c9c4f26996b76336afba68967"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "b62142d3f9eb155b28f644eaa5060580fc3be18e",
         "sha256": "1bd9b4aa06c84eafe68a7953a5839457bd37a22df8c29e01e1017818450f3949"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e1753f91da6a4a9445849b3aead7d43af836510c9c4f26996b76336afba68967"
     }
   }
